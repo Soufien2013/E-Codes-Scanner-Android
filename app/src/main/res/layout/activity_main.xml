@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- AR: ملف التخطيط الرئيسي للتطبيق. يستخدم ConstraintLayout لإدارة تبديل شاشتي الترحيب والكاميرا. -->
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F8F8"
+    tools:context=".MainActivity">
+
+    <!-- AR: شاشة الترحيب الابتدائية. مرئية عند التحميل، وتُخفى عند بدء الكاميرا. -->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/welcome_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:padding="24dp"
+        android:visibility="visible">
+
+        <!-- 🆕 AR: النص الجديد للنسخة التجريبية في الزاوية السفلية اليمنى. -->
+        <TextView
+            android:id="@+id/tv_beta_tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="النسخة التجريبية (بيتا) |  🇹🇳 Beta Version"
+            android:textSize="12sp"
+            android:textColor="#999999"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/dev_info_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="start"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dev by Soufien Amri"
+                android:textSize="14sp"
+                android:textColor="#333333"
+                android:textStyle="italic"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp">
+
+                <ImageView
+                    android:id="@+id/icon_facebook"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:padding="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/ic_facebook_icon"
+                    android:contentDescription="Facebook Link"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"/>
+
+                <ImageView
+                    android:id="@+id/icon_github"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:padding="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:src="@drawable/ic_github_icon"
+                    android:contentDescription="GitHub Link"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"/>
+
+                <ImageView
+                    android:id="@+id/icon_linkedin"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_linkedin_icon"
+                    android:contentDescription="LinkedIn Link"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_app_title_glow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚕ E-Codes Scanner ⚕"
+            android:textSize="38sp"
+            android:textStyle="bold"
+            android:textColor="#388E3C"
+            android:shadowColor="#804CAF50"
+            android:shadowDx="7"
+            android:shadowDy="7"
+            android:shadowRadius="20"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="5dp"/>
+
+        <TextView
+            android:id="@+id/tv_welcome_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="بوابتك لتتبع صحة مكونات طعامك"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            app:layout_constraintTop_toBottomOf="@id/tv_app_title_glow"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_welcome_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=" نظام اي كود هو أداة متقدمة لفحص المكونات الغذائية التي تحتوي على الاكواد المضافة اي كودز باستخدام تقنية مسح الكاميرا الفورية. يوفر التطبيق معلومات صحية دقيقة وموثوقة عن كل مادة مضافة بالاعتماد على قاعدة بيانات محلية، لمساعدتك في اتخاذ قرارات غذائية واعية والحفاظ على سلامة عائلتك"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:lineSpacingExtra="6dp"
+            android:textColor="@android:color/black"
+            android:textStyle="bold"
+            android:shadowColor="#30000000"
+            android:shadowDx="0.5"
+            android:shadowDy="0.5"
+            android:shadowRadius="2"
+            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_welcome_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- 🆕 AR: ملاحظة إرشادية للمستخدم عن كيفية إيجاد الأكواد E-Code وأسباب عدم ظهورها. -->
+        <TextView
+            android:id="@+id/tv_e_code_tip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ملاحظة هامة: ابحث عن رمز (E) يتبعه رقم (مثل: E330) في قائمة المكونات. قد لا تظهر بعض الأكواد إذا كانت مكتوبة بالاسم الكيميائي للمادة المضافة بدلاً من الرمز."
+            android:textSize="14sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#D32F2F"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/tv_welcome_description"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <ImageView
+            android:id="@+id/img_health_illustration"
+            android:layout_width="400dp"
+            android:layout_height="400dp"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/ic_doctor_image"
+            android:contentDescription="Health Illustration"
+            app:layout_constraintTop_toBottomOf="@id/tv_e_code_tip"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/btn_start"
+            app:layout_constraintVertical_bias="0.2"/>
+
+        <!-- AR: زر البدء المحسن بمظهر أكثر واقعية (Pro) -->
+        <Button
+            android:id="@+id/btn_start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ابــدأ الفحــص"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp"
+            android:paddingTop="15dp"
+            android:paddingBottom="15dp"
+            android:layout_marginBottom="80dp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="@android:color/white"
+            android:elevation="12dp"
+            app:cornerRadius="25dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/camera_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <!-- AR: حاوية الكاميرا الرئيسية (40% من الشاشة). -->
+        <androidx.camera.view.PreviewView
+            android:id="@+id/preview_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHeight_percent="0.40"
+            tools:background="#CCCCCC"/>
+
+        <!-- 🆕 AR: زر الفلاش (مصباح الكاميرا). يظهر في الزاوية العلوية اليمنى من بث الكاميرا. -->
+        <ImageButton
+            android:id="@+id/btn_flash_toggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/ic_flash_off_24"
+            android:backgroundTint="#88000000"
+            android:contentDescription="Toggle Flash"
+            android:elevation="4dp"
+            android:padding="8dp"
+            android:src="@drawable/ic_flash_off_24"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/preview_view"
+            app:layout_constraintTop_toTopOf="@id/preview_view"
+            app:tint="@android:color/white" />
+
+        <LinearLayout
+            android:id="@+id/result_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@android:color/white"
+            android:orientation="vertical"
+            android:padding="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/preview_view">
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:text="  وجه الكاميرا نحو مكونات المنتج واضغط على   Scan E-Code"
+                android:textColor="@android:color/black"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tv_result"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:lineSpacingExtra="2dp"
+                    android:textAlignment="center"
+                    android:textColor="#333333"
+                    android:textDirection="inherit"
+                    android:textSize="15sp"
+                    tools:text="النتائج ستظهر هنا بعد المسح..." />
+            </ScrollView>
+
+            <LinearLayout
+                android:id="@+id/scan_buttons_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_clear"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="Clear" />
+
+                <Button
+                    android:id="@+id/btn_capture"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Scan E-Code" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
